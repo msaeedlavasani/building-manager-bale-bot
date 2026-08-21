@@ -1,4 +1,13 @@
 import logging
+import sys
+
+if sys.version_info >= (3, 14):
+    raise SystemExit(
+        "This project currently requires Python 3.13 or earlier because "
+        "Balethon 1.1.0 is not compatible with Python 3.14 asyncio changes. "
+        "Please recreate the virtual environment with Python 3.13."
+    )
+
 from balethon import Client
 from config import BOT_TOKEN, BUILDING_NAME, validate_config
 from database import init_db
