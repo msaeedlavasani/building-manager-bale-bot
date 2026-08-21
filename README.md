@@ -22,20 +22,38 @@
 
 > نکته امنیتی: در V1 دستور `/join` اتصال کاربر به واحد را مستقیم انجام می‌دهد. برای استفاده واقعی در ساختمان، مرحله تأیید مدیر باید پیش از rollout عمومی اضافه شود.
 
+## نسخه Python
+
+فعلاً از **Python 3.13** استفاده کنید. `Balethon==1.1.0` هنگام import از `asyncio.get_event_loop()` استفاده می‌کند و این رفتار در Python 3.14 تغییر کرده است؛ بنابراین اجرای مستقیم این نسخه از Balethon روی Python 3.14 با `RuntimeError` متوقف می‌شود. فایل `.python-version` نیز روی 3.13 تنظیم شده است.
+
 ## راه‌اندازی روی macOS
 
+اگر Python 3.13 را ندارید:
+
 ```bash
-python3 -m venv .venv
+brew install python@3.13
+```
+
+سپس در ریشه پروژه:
+
+```bash
+rm -rf .venv
+python3.13 -m venv .venv
 source .venv/bin/activate
+python --version
 pip install -r requirements.txt
 cp .env.example .env
 ```
+
+`python --version` باید نسخه 3.13.x را نشان دهد.
 
 فایل `.env` را باز کنید و `BALE_BOT_TOKEN` و `ADMIN_ID` را وارد کنید، سپس:
 
 ```bash
 python app.py
 ```
+
+اگر `.env` را قبلاً ساخته‌اید، لازم نیست دوباره آن را کپی کنید؛ حذف `.venv` فایل `.env` را حذف نمی‌کند.
 
 ## دستورات مدیر
 
